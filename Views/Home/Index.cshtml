@@ -1,0 +1,32 @@
+﻿@model List<Categories>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="container">
+
+    <div class="hero-section text-center text-white">
+    <h1>مرحباً بك في متجر Mini Store</h1>
+    <p>أفضل المنتجات بأفضل الأسعار</p>
+
+</div>
+
+    <div class="row d-flex justify-content-center align-items-center">
+        @foreach(var item in Model)
+        {
+          <div class="col-md-4 mb-4">
+          <div class="card text-center h-100 p-3">   
+             <div class="card-body">
+                  <div class="mb-4">
+             <i class="@item.Icon category-icon"></i>
+                   </div>
+                    <h4 class="fw-bold mb-4">
+                        @item.Name
+                    </h4>
+                    <a asp-action="Products" asp-route-id=@item.Id class="btn btn-primary px-4">عرض المنتجات</a>
+                </div>
+              </div>
+            </div>
+        }
+    </div>
+</div>
